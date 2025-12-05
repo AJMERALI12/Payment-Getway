@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi Payment Gateway</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+    <h2>💳 Payment Gateway</h2>
+
+    <!-- Payment Tabs -->
+    <div class="tabs">
+        <div class="tab active" onclick="showTab('card')">Card</div>
+        <div class="tab" onclick="showTab('bank')">Net Banking</div>
+        <div class="tab" onclick="showTab('qr')">QR Scan</div>
+    </div>
+
+    <!-- Card Payment -->
+    <div id="card" class="method" style="display:block;">
+        <input type="text" placeholder="Card Holder Name">
+        <input type="number" placeholder="Card Number (16 digits)">
+        <div style="display:flex;gap:10px;">
+            <input type="text" placeholder="MM/YY">
+            <input type="password" placeholder="CVV">
+        </div>
+    </div>
+
+    <!-- Net Banking -->
+    <div id="bank" class="method">
+        <select>
+            <option selected disabled>Select Your Bank</option>
+            <option>State Bank of India</option>
+            <option>HDFC Bank</option>
+            <option>ICICI Bank</option>
+            <option>Punjab National Bank</option>
+            <option>Axis Bank</option>
+        </select>
+        <input type="text" placeholder="User ID">
+        <input type="password" placeholder="Password">
+    </div>
+
+    <!-- QR Payment -->
+    <div id="qr" class="method">
+        <img src="qr.png" alt="QR Code">
+        <p style="text-align:center;">Scan with PayTM / PhonePe / Google Pay</p>
+    </div>
+
+    <button onclick="payNow()">Pay ₹499</button>
+    <p id="msg">✔ Payment Successful</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
